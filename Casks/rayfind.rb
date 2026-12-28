@@ -2,19 +2,17 @@ cask "rayfind" do
   version "0.1.1"
   sha256 "0252e738ee47dcbadb622f55582bf604e205a876b0e4be7a569a76d5d0f20482"
 
-  url "https://github.com/daliaabbruciati/rayFind/releases/download/v#{version}/RayFind-#{version}-macOS-universal.zip",
-      verified: "github.com/daliaabbruciati/rayFind/"
+  url "https://github.com/daliaabbruciati/rayFind/releases/download/v#{version}/RayFind-#{version}-macOS-universal.zip"
   name "RayFind"
   desc "Offline file launcher that indexes exFAT USB drives and SD cards"
   homepage "https://github.com/daliaabbruciati/rayFind"
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "RayFind.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/RayFind.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/RayFind.app"]
   end
 
   caveats <<~EOS
